@@ -60,12 +60,14 @@ There is no build step, no framework and no package manager. What you see is wha
 
 ### About the images
 
-Screenshots, the app icon and the feature graphic are loaded directly from the app repository's
-`fastlane/metadata/android/en-US/images/` folder via `raw.githubusercontent.com`. That keeps this repository small and means
-the visuals always match the current release.
+The app icon and the feature graphic live in `assets/img/`. The app screenshots are kept local too, in
+`assets/img/screenshots/`, resized to 540&times;1200 from the app repository's
+`fastlane/metadata/android/en-US/images/phoneScreenshots/` folder.
 
-If you would rather keep the images local, copy them into `assets/img/` and swap the `https://raw.githubusercontent.com/...`
-URLs in the HTML for relative paths such as `assets/img/icon.png`.
+They used to be hot-linked from `raw.githubusercontent.com`. That broke whenever the filenames in the app repository
+changed (the gallery showed a wall of empty black frames), so the files are now committed here. To refresh them, copy the
+current PNGs from the app repository into `assets/img/screenshots/` and resize them to 540&times;1200, keeping the file
+names in `index.html`.
 
 ---
 
