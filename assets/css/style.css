@@ -293,6 +293,20 @@ code {
 .btn--ghost { background: var(--surface); }
 .btn--ghost:hover { background: var(--surface-2); border-color: var(--accent-line); }
 
+.btn--donate {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn--donate:hover {
+  background: rgba(45, 212, 191, 0.22);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .icon { width: 1.15em; height: 1.15em; flex: none; }
 .icon--sm { width: 1em; height: 1em; }
 
@@ -1147,7 +1161,9 @@ code {
   .trust__list { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 1000px) {
+/* The header needs the hamburger a little earlier now that Donate sits
+   beside Source and Download. */
+@media (max-width: 1060px) {
   .nav-toggle { display: flex; }
   .nav {
     position: absolute;
@@ -1174,6 +1190,9 @@ code {
   .nav__link { padding: 0.7rem 0.9rem; font-size: 0.98rem; }
   .nav__actions { justify-content: stretch; }
   .nav__actions .btn { flex: 1; }
+}
+
+@media (max-width: 1000px) {
 
   .docs { grid-template-columns: minmax(0, 1fr); }
   .docs__nav {
