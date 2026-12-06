@@ -4,7 +4,7 @@ The static marketing site for **Elite Memo Pro**, a local-first Android notes ap
 freehand drawing together in one private, offline package.
 
 Built as a small, dependency-free multi-file static site — plain HTML, CSS and a sprinkle of vanilla JavaScript — ready to
-deploy on **Cloudflare Pages**.
+deploy on **GitHub Pages**.
 
 > Looking for the app itself? It lives at **[deepanjanxyz/notepad](https://github.com/deepanjanxyz/notepad)**.
 
@@ -15,7 +15,7 @@ deploy on **Cloudflare Pages**.
 - [Pages](#pages)
 - [Project structure](#project-structure)
 - [Local development](#local-development)
-- [Deployment](#deployment)
+- [Deployment to GitHub Pages](#deployment-to-github-pages)
 - [Customising](#customising)
 - [Design system](#design-system)
 - [Accessibility & performance](#accessibility--performance)
@@ -90,7 +90,7 @@ paths and the `fetch`-free assets resolve exactly as they will in production.
 
 ---
 
-## Deployment
+## Deployment to GitHub Pages
 
 ### 1. Create the repository
 
@@ -103,30 +103,26 @@ git remote add origin https://github.com/deepanjanxyz/elitememopro.git
 git push -u origin main
 ```
 
-### 2. Create the Cloudflare Pages project
+### 2. Enable Pages
 
-The site is served by Cloudflare Pages, connected to this repository.
+1. Open the repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+4. Choose the **`main`** branch and the **`/ (root)`** folder, then **Save**.
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Pages** → **Import an existing Git repository**.
-2. Select `deepanjanxyz/elitememopro`, production branch **`main`**.
-3. Framework preset **None**, **build command empty**, build output directory **`/`**.
-4. **Save and deploy**. Every other branch gets its own preview deployment, linked on its pull request.
+The site is published within a minute or two at:
 
-### 3. Custom domain
+```
+https://memo.deepanjan.xyz/
+```
 
-Project → **Custom domains** → add `memo.deepanjan.xyz`. The existing record pointing at `deepanjanxyz.github.io` is
-replaced in place and the certificate is issued automatically; do not delete the record first, or the hostname is
-unbound while the new one is being set up.
+> The site is fully static, so the `/ (root)` option is all you need. If you later move the files into a `docs/` folder,
+> select `/docs` instead.
 
-### 4. Legacy URL
+### 3. Custom domain (optional)
 
-`deepanjanxyz.github.io/elitememopro/…` still resolves, because the `redirect` branch publishes a stub that forwards
-each path to the same path on `memo.deepanjan.xyz`. That branch has to stay published from GitHub Pages, with no custom
-domain, for the forward to work.
-
-- Do not merge `redirect` into `main`.
-- Do not add a `CNAME` file back to `main` — with a custom domain set, GitHub Pages would claim
-  `memo.deepanjan.xyz` again and break the Cloudflare setup.
+Add a `CNAME` file containing your domain, then point a `CNAME` DNS record at `deepanjanxyz.github.io`. Enable
+**Enforce HTTPS** once the certificate is issued.
 
 ### Before you publish
 
@@ -194,11 +190,6 @@ Common tasks:
 
 ## License
 
-The **app** — [deepanjanxyz/notepad](https://github.com/deepanjanxyz/notepad) — is released under the MIT License.
-
-The **website source in this repository is not MIT**: it is covered by [LICENSE](LICENSE), which is All Rights Reserved.
-The files may be read and viewed; reuse, modification or redistribution needs written permission from the copyright
-holder.
-
+The website source is released under the **MIT License**, matching the app.
 Copyright © 2026 Deepanjan Biswas.
 
