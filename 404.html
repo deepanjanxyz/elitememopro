@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moved to memo.deepanjan.xyz</title>
+<link rel="canonical" href="https://memo.deepanjan.xyz/">
+<meta name="robots" content="noindex, follow">
+<script>
+(function () {
+  var base = "https://memo.deepanjan.xyz";
+  var path = location.pathname.replace(/^\/elitememopro/, "");
+  if (!path || path === "/") { path = "/"; }
+  location.replace(base + path + location.search + location.hash);
+})();
+</script>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0;
+         min-height: 100vh; display: grid; place-items: center; background: #f7f7f8; color: #1c1c1e; }
+  .box { text-align: center; padding: 2rem; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<div class="box">
+  <p>This page has moved.</p>
+  <p><a id="go" href="https://memo.deepanjan.xyz/">Continue to memo.deepanjan.xyz</a></p>
+</div>
+<script>
+document.getElementById("go").href =
+  "https://memo.deepanjan.xyz" +
+  (location.pathname.replace(/^\/elitememopro/, "") || "/") +
+  location.search + location.hash;
+</script>
+</body>
+</html>
