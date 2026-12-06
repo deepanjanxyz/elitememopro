@@ -138,12 +138,12 @@ site follows:
 
 ```css
 :root {
-  --bg: #070a0f;            /* page background            */
-  --surface: rgba(255, 255, 255, 0.045);  /* glass card   */
-  --border: rgba(255, 255, 255, 0.09);    /* hairline     */
-  --text: #e9eff7;         /* primary text               */
-  --text-dim: #a2b1c4;     /* secondary text             */
-  --accent: #2dd4bf;       /* teal accent                */
+  --bg: #0e0c0a;            /* page background            */
+  --surface: rgba(255, 245, 232, 0.045);  /* glass card   */
+  --border: rgba(255, 245, 232, 0.09);    /* hairline     */
+  --text: #f4ece2;         /* primary text               */
+  --text-dim: #c0b0a1;     /* secondary text             */
+  --accent: #e08a5f;       /* clay accent                */
   --gold: #f4c453;         /* premium highlight          */
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;
