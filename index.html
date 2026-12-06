@@ -52,18 +52,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <div class="bg-atmosphere" aria-hidden="true">
-    <span class="bg-atmosphere__glow bg-atmosphere__glow--a"></span>
-    <span class="bg-atmosphere__glow bg-atmosphere__glow--b"></span>
-    <span class="bg-atmosphere__grid"></span>
-  </div>
 
   <header class="site-header" id="top">
     <div class="container site-header__inner">
@@ -104,16 +98,15 @@
     <section class="hero section" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__copy reveal">
-          <p class="eyebrow">
-            <span class="dot"></span> Free &amp; open source &middot; MIT licensed
-          </p>
+          <p class="eyebrow">An Android notes app &middot; no account &middot; no network access</p>
           <h1 class="hero__title" id="hero-title">
-            Write, organise and draw &mdash;<br />
-            <span class="hero__title-accent">entirely on your device.</span>
+            Notes, checklists and sketches &mdash;<br />
+            <span class="hero__title-accent">all of it on your phone.</span>
           </h1>
           <p class="hero__lead">
-            Elite Memo Pro brings text notes, checklists and freehand sketches together in one fast,
-            local-first Android app. No account, no server, and no <code>INTERNET</code> permission.
+            A note, a checklist and something to scribble on, in one Android app. No account and no
+            server. It never asks for the <code>INTERNET</code> permission, so it cannot send anything
+            anywhere, even by mistake.
           </p>
 
           <div class="hero__actions">
@@ -134,6 +127,8 @@
             <li>No trackers</li>
             <li>Offline by design</li>
           </ul>
+
+          <p class="byline">Built and maintained by Deepanjan Biswas &middot; last updated 7&nbsp;December&nbsp;2026</p>
         </div>
 
         <div class="hero__visual reveal" data-reveal-delay="120">
@@ -142,21 +137,7 @@
             <img class="phone__screen" src="assets/img/screenshots/hero-home.png" alt="Elite Memo Pro home screen showing a grid of notes" width="360" height="800" decoding="async" />
           </div>
 
-          <div class="float-card float-card--a" aria-hidden="true">
-            <span class="float-card__label">Checklist</span>
-            <ul class="mini-check" role="list">
-              <li class="is-done">Design review</li>
-              <li class="is-done">Write release notes</li>
-              <li>Ship v1.0.24</li>
-            </ul>
-          </div>
 
-          <div class="float-card float-card--b" aria-hidden="true">
-            <span class="pill pill--safe">
-              <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              No INTERNET permission
-            </span>
-          </div>
         </div>
       </div>
     </section>
@@ -164,12 +145,12 @@
     <!-- ================= TRUST BAND ================= -->
     <section class="trust" aria-label="Why Elite Memo Pro">
       <div class="container">
-        <ul class="trust__list" role="list">
-          <li class="trust__item"><strong>Local-first</strong><span>Notes live in an on-device Room database.</span></li>
-          <li class="trust__item"><strong>Zero network</strong><span>No <code>INTERNET</code> permission, so nothing can leave.</span></li>
-          <li class="trust__item"><strong>No tracking</strong><span>No analytics, ads or crash-reporting SDKs.</span></li>
-          <li class="trust__item"><strong>Open source</strong><span>MIT licensed, reproducible builds, verifiable.</span></li>
-        </ul>
+        <p class="trust__label">The short version</p>
+        <p class="trust__line">
+          Notes live in a Room database on the phone. No account, no sync, no analytics SDK. The app never
+          asks Android for the <code>INTERNET</code> permission &mdash; so this is enforced by the
+          operating system, not promised in a policy.
+        </p>
       </div>
     </section>
 
@@ -177,11 +158,11 @@
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow"><span class="dot"></span> Features</p>
-          <h2 class="section-title" id="features-title">Everything a notes app should be</h2>
+          <p class="eyebrow">01 &middot; What it does</p>
+          <h2 class="section-title" id="features-title">What it does</h2>
           <p class="section-lead">
-            Text, checklists and freehand drawing in one place &mdash; with the organisation,
-            reminders and security you expect, and none of the cloud.
+            Nine things, in the order they matter. Nothing here needs a sign-up, and nothing here
+            talks to a server.
           </p>
         </header>
 
@@ -281,9 +262,9 @@
     <section class="section section--alt" id="screenshots" aria-labelledby="shots-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow"><span class="dot"></span> Screenshots</p>
-          <h2 class="section-title" id="shots-title">A calm, Material&nbsp;3 interface</h2>
-          <p class="section-lead">Edge-to-edge, dark-first, and designed to get out of the way. Scroll through the app.</p>
+          <p class="eyebrow">02 &middot; Screens</p>
+          <h2 class="section-title" id="shots-title">Fifteen screens, unretouched</h2>
+          <p class="section-lead">Captures from the app on a phone, not mockups. Scroll sideways.</p>
         </header>
       </div>
 
@@ -312,7 +293,7 @@
     <section class="section" id="privacy" aria-labelledby="privacy-title">
       <div class="container privacy">
         <div class="privacy__copy reveal">
-          <p class="eyebrow"><span class="dot"></span> Privacy</p>
+          <p class="eyebrow">03 &middot; Privacy</p>
           <h2 class="section-title" id="privacy-title">Your notes never leave your phone</h2>
           <p class="section-lead">
             Elite Memo Pro is built so that it <em>cannot</em> send your data anywhere. The app does not
@@ -348,8 +329,8 @@
     <section class="section section--alt" id="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow"><span class="dot"></span> About the app</p>
-          <h2 class="section-title" id="about-title">Elite Memo Pro, in plain words</h2>
+          <p class="eyebrow">04 &middot; About</p>
+          <h2 class="section-title" id="about-title">What it is like to use</h2>
           <p class="section-lead">Text notes and freehand drawings in one place &mdash; free, offline, and entirely yours.</p>
         </header>
 
@@ -396,8 +377,8 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container container--narrow">
         <header class="section-head reveal">
-          <p class="eyebrow"><span class="dot"></span> FAQ</p>
-          <h2 class="section-title" id="faq-title">Questions, answered</h2>
+          <p class="eyebrow">05 &middot; Questions</p>
+          <h2 class="section-title" id="faq-title">Questions</h2>
         </header>
 
         <div class="faq reveal">
@@ -429,15 +410,45 @@
       </div>
     </section>
 
+    <!-- ================= CHANGELOG ================= -->
+    <section class="section" id="changes" aria-labelledby="changes-title">
+      <div class="container container--narrow">
+        <header class="section-head">
+          <p class="eyebrow">Notes on this site</p>
+          <h2 class="section-title" id="changes-title">What changed lately</h2>
+        </header>
+
+        <ul class="changelog" role="list">
+          <li>
+            <time datetime="2026-12-07">7 Dec 2026</time>
+            <span>Hosting moved from GitHub Pages to Cloudflare Pages. The old address forwards here.</span>
+          </li>
+          <li>
+            <time datetime="2026-12-04">4 Dec 2026</time>
+            <span>A donate link, in the header and the footer.</span>
+          </li>
+          <li>
+            <time datetime="2026-12-01">1 Dec 2026</time>
+            <span>Screenshots moved into this repository. The gallery had been pulling them from the app
+            repository and showing empty frames.</span>
+          </li>
+          <li>
+            <time datetime="2026-11-16">16 Nov 2026</time>
+            <span>The site moved to memo.deepanjan.xyz, with canonicals, Open Graph and a sitemap to match.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= DOWNLOAD ================= -->
     <section class="section download" aria-labelledby="download-title">
       <div class="container">
         <div class="card download__card reveal">
           <img class="download__logo" src="assets/img/icon-192.png" alt="Elite Memo Pro logo" width="64" height="64" loading="lazy" decoding="async" />
           <div class="download__copy">
-            <p class="eyebrow"><span class="dot"></span> Get the app</p>
+            <p class="eyebrow">06 &middot; Get it</p>
             <h2 class="download__title" id="download-title">Download Elite Memo Pro</h2>
-            <p class="download__lead">Free, private, and about 3&nbsp;MB. Grab the signed APK and start writing in seconds.</p>
+            <p class="download__lead">About 3&nbsp;MB, signed, no installer wrapper. Sideload the APK or use F-Droid.</p>
           </div>
           <div class="download__actions">
             <a class="btn btn--primary btn--lg" href="https://github.com/deepanjanxyz/notepad/releases/latest" target="_blank" rel="noopener">Download latest release</a>

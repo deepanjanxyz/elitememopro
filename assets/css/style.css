@@ -1340,3 +1340,220 @@ code {
   .prose p, .prose li, .page-hero__lead { color: #333; }
   a { color: #0a58ca; }
 }
+
+/* ==========================================================================
+   Human pass
+   Typography, rhythm and surfaces reworked so the page reads as authored
+   rather than generated: an editorial serif for display, left-aligned and
+   uneven grids, hairline rules instead of glass cards, no aurora glow, no
+   reveal-on-scroll, no pill buttons, no status dots.
+   ========================================================================== */
+
+:root {
+  --font-display: "Fraunces", Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-pill: 3px;
+}
+
+/* the aurora layer is gone from the markup; keep it dead if it returns */
+.bg-atmosphere { display: none; }
+
+/* no entrance animations */
+.reveal,
+.reveal.is-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ---------- type ---------- */
+
+.hero__title,
+.section-title,
+.download__title,
+.brand__text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.06;
+}
+
+.hero__title { font-size: clamp(2.15rem, 1.35rem + 3.1vw, 3.95rem); }
+.section-title { font-size: clamp(1.7rem, 1.15rem + 2vw, 2.6rem); line-height: 1.1; }
+
+.hero__title-accent {
+  color: var(--text-dim);
+  font-style: italic;
+  font-weight: 400;
+  text-shadow: none;
+}
+
+.eyebrow {
+  color: var(--text-mute);
+  font-size: 0.71rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow .dot { display: none; }
+
+.byline {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+/* ---------- hero: uneven columns, no floating widgets ---------- */
+
+.hero__inner {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+}
+
+/* ---------- trust band: one paragraph, not four equal tiles ---------- */
+
+.trust {
+  border-block: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  padding-block: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.trust .container {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 62ch);
+  gap: 0.5rem 2.5rem;
+  align-items: start;
+}
+
+.trust__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.trust__line {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ---------- surfaces: hairline rules, not glass cards ---------- */
+
+.card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.feature {
+  grid-column: span 2;
+  border-top: 1px solid var(--border);
+  padding: 1.7rem 1.6rem 2rem 0;
+}
+
+.feature--half { grid-column: span 3; }
+
+.feature--hero {
+  grid-column: span 6;
+  padding: 2rem 0 2.2rem;
+  background: none;
+}
+
+.section--alt::before {
+  background: none;
+  border-block: 0;
+}
+
+.section--alt { border-top: 1px solid var(--border); }
+
+.faq__item {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  padding: 1.05rem 0;
+}
+
+/* ---------- buttons: flat, square, no gradient ---------- */
+
+.btn { border-radius: 3px; }
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(1.08);
+  box-shadow: none;
+}
+
+/* ---------- changelog ---------- */
+
+.changelog {
+  list-style: none;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.changelog li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1.4rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.changelog time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature,
+  .feature--half,
+  .feature--hero { grid-column: span 2; padding-right: 0; }
+}
+
+@media (max-width: 760px) {
+  .trust .container { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .changelog li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+}
