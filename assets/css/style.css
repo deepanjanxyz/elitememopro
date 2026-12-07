@@ -1482,3 +1482,46 @@ body.donate-open { overflow: hidden; }
   .pay__qr { grid-row: span 3; }
   .pay__name { align-self: end; }
 }
+
+.pay__amt {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.pay__amt input {
+  width: 100%;
+  padding: 0.35rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.pay__amt input::placeholder { color: var(--text-mute); }
+.pay__amt input:focus { outline: none; border-color: var(--accent-line); }
+
+.pay__open {
+  display: block;
+  width: 100%;
+  padding: 0.42rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 4px;
+}
+
+.pay__open:hover { background: var(--accent-line); color: var(--bg); }
