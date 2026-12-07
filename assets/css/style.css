@@ -1340,3 +1340,48 @@ code {
   .prose p, .prose li, .page-hero__lead { color: #333; }
   a { color: #0a58ca; }
 }
+
+/* ---------- donate box ---------- */
+
+.donate-box {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.4rem;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.donate-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.donate-label {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.donate-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.donate-note {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-mute);
+}
+
+@media (max-width: 620px) {
+  .donate-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+}
