@@ -196,9 +196,9 @@ Common tasks:
 
 The **app** — [deepanjanxyz/notepad](https://github.com/deepanjanxyz/notepad) — is released under the MIT License.
 
-The **website source in this repository is not MIT**: it is covered by [LICENSE](LICENSE), which is All Rights Reserved.
-The files may be read and viewed; reuse, modification or redistribution needs written permission from the copyright
-holder.
+The **website source in this repository** is released under the Apache License 2.0 — see [LICENSE](LICENSE). You may
+use, modify and redistribute it, including commercially, provided you keep the copyright notice and state what you
+changed.
 
 Copyright © 2026 Deepanjan Biswas.
 
