@@ -547,21 +547,28 @@
           <div class="pay__qr" data-qr="upi"></div>
           <figcaption class="pay__name">UPI</figcaption>
           <code class="pay__value">deepanjanxyz@fam</code>
-          <button class="pay__copy" type="button" data-copy="deepanjanxyz@fam">Copy</button>
+          <label class="pay__amt" for="upi-amount">
+            <span>Amount (optional)</span>
+            <input id="upi-amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Any amount" autocomplete="off">
+          </label>
+          <a class="pay__open" id="upi-open" href="upi://pay?pa=deepanjanxyz%40fam">Open UPI app</a>
+          <button class="pay__copy" type="button" data-copy="deepanjanxyz@fam">Copy UPI ID</button>
         </figure>
 
         <figure class="pay">
           <div class="pay__qr" data-qr="btc"></div>
           <figcaption class="pay__name">Bitcoin</figcaption>
           <code class="pay__value">bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d</code>
-          <button class="pay__copy" type="button" data-copy="bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d">Copy</button>
+          <a class="pay__open" id="btc-open" href="bitcoin:bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d">Open wallet</a>
+          <button class="pay__copy" type="button" data-copy="bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d">Copy address</button>
         </figure>
 
         <figure class="pay">
           <div class="pay__qr" data-qr="eth"></div>
           <figcaption class="pay__name">Ethereum</figcaption>
           <code class="pay__value">0x57650f70f429D7f89271e6A116679C7542E93EE3</code>
-          <button class="pay__copy" type="button" data-copy="0x57650f70f429D7f89271e6A116679C7542E93EE3">Copy</button>
+          <a class="pay__open" id="eth-open" href="ethereum:0x57650f70f429D7f89271e6A116679C7542E93EE3">Open wallet</a>
+          <button class="pay__copy" type="button" data-copy="0x57650f70f429D7f89271e6A116679C7542E93EE3">Copy address</button>
         </figure>
       </div>
 
