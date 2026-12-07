@@ -89,10 +89,10 @@
         </ul>
         <div class="nav__actions">
           <a class="btn btn--ghost btn--sm" href="https://github.com/deepanjanxyz/notepad" target="_blank" rel="noopener">Source</a>
-          <a class="btn btn--donate btn--sm" href="#donate">
+          <button class="btn btn--donate btn--sm" type="button" data-donate-open>
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Donate
-          </a>
+          </button>
           <a class="btn btn--primary btn--sm" href="https://github.com/deepanjanxyz/notepad/releases/latest" target="_blank" rel="noopener">Download</a>
         </div>
       </nav>
@@ -429,37 +429,6 @@
       </div>
     </section>
 
-    <!-- ================= DONATE ================= -->
-    <section class="section section--alt" id="donate" aria-labelledby="donate-title">
-      <div class="container container--narrow">
-        <header class="section-head">
-          <p class="eyebrow"><span class="dot"></span> Support</p>
-          <h2 class="section-title" id="donate-title">Support the project</h2>
-          <p class="section-lead">
-            The app is free and stays free. If it saves you some time and you feel like chipping in, here is
-            how &mdash; one-off, no account, nothing recurring.
-          </p>
-        </header>
-
-        <div class="donate-box">
-          <div class="donate-row">
-            <span class="donate-label">UPI</span>
-            <code class="donate-value">deepanjanxyz@fam</code>
-          </div>
-          <div class="donate-row">
-            <span class="donate-label">Bitcoin</span>
-            <code class="donate-value">bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d</code>
-          </div>
-          <div class="donate-row">
-            <span class="donate-label">Ethereum</span>
-            <code class="donate-value">0x57650f70f429D7f89271e6A116679C7542E93EE3</code>
-          </div>
-        </div>
-
-        <p class="donate-note">Entirely optional. Nothing in the app changes either way.</p>
-      </div>
-    </section>
-
     <!-- ================= DOWNLOAD ================= -->
     <section class="section download" aria-labelledby="download-title">
       <div class="container">
@@ -540,7 +509,7 @@
             <li><a href="https://github.com/deepanjanxyz/notepad" target="_blank" rel="noopener">Source code</a></li>
             <li><a href="https://github.com/deepanjanxyz/notepad/releases" target="_blank" rel="noopener">Releases</a></li>
             <li><a href="https://github.com/deepanjanxyz/notepad/issues" target="_blank" rel="noopener">Issues</a></li>
-            <li><a href="#donate">Support the project</a></li>
+            <li><a href="#" data-donate-open>Support the project</a></li>
             <li><a href="conduct.html">Code of Conduct</a></li>
           </ul>
         </div>
@@ -560,5 +529,47 @@
   </footer>
 
   <script src="assets/js/main.js" defer></script>
+
+  <!-- ================= DONATE MODAL ================= -->
+  <div class="donate-modal" id="donate-modal" hidden>
+    <div class="donate-modal__backdrop" data-donate-close></div>
+    <div class="donate-modal__panel" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title">
+      <button class="donate-modal__close" type="button" data-donate-close aria-label="Close">&times;</button>
+
+      <h2 class="donate-modal__title" id="donate-modal-title">Support the project</h2>
+      <p class="donate-modal__lead">
+        The app is free and stays free. If it saved you some time, here is how &mdash; one-off, no account,
+        nothing recurring.
+      </p>
+
+      <div class="pay-grid">
+        <figure class="pay">
+          <div class="pay__qr" data-qr="upi"></div>
+          <figcaption class="pay__name">UPI</figcaption>
+          <code class="pay__value">deepanjanxyz@fam</code>
+          <button class="pay__copy" type="button" data-copy="deepanjanxyz@fam">Copy</button>
+        </figure>
+
+        <figure class="pay">
+          <div class="pay__qr" data-qr="btc"></div>
+          <figcaption class="pay__name">Bitcoin</figcaption>
+          <code class="pay__value">bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d</code>
+          <button class="pay__copy" type="button" data-copy="bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d">Copy</button>
+        </figure>
+
+        <figure class="pay">
+          <div class="pay__qr" data-qr="eth"></div>
+          <figcaption class="pay__name">Ethereum</figcaption>
+          <code class="pay__value">0x57650f70f429D7f89271e6A116679C7542E93EE3</code>
+          <button class="pay__copy" type="button" data-copy="0x57650f70f429D7f89271e6A116679C7542E93EE3">Copy</button>
+        </figure>
+      </div>
+
+      <p class="donate-modal__note">Entirely optional. Nothing in the app changes either way.</p>
+    </div>
+  </div>
+
+  <script src="assets/js/qrcode.js"></script>
+  <script src="assets/js/donate.js"></script>
 </body>
 </html>
