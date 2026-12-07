@@ -89,10 +89,10 @@
         </ul>
         <div class="nav__actions">
           <a class="btn btn--ghost btn--sm" href="https://github.com/deepanjanxyz/notepad" target="_blank" rel="noopener">Source</a>
-          <button class="btn btn--donate btn--sm" type="button" data-donate-open>
+          <a class="btn btn--donate btn--sm" href="donate.html">
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 1 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Donate
-          </button>
+          </a>
           <a class="btn btn--primary btn--sm" href="https://github.com/deepanjanxyz/notepad/releases/latest" target="_blank" rel="noopener">Download</a>
         </div>
       </nav>
@@ -509,7 +509,7 @@
             <li><a href="https://github.com/deepanjanxyz/notepad" target="_blank" rel="noopener">Source code</a></li>
             <li><a href="https://github.com/deepanjanxyz/notepad/releases" target="_blank" rel="noopener">Releases</a></li>
             <li><a href="https://github.com/deepanjanxyz/notepad/issues" target="_blank" rel="noopener">Issues</a></li>
-            <li><a href="#" data-donate-open>Support the project</a></li>
+            <li><a href="donate.html">Support the project</a></li>
             <li><a href="conduct.html">Code of Conduct</a></li>
           </ul>
         </div>
@@ -530,53 +530,5 @@
 
   <script src="assets/js/main.js" defer></script>
 
-  <!-- ================= DONATE MODAL ================= -->
-  <div class="donate-modal" id="donate-modal" hidden>
-    <div class="donate-modal__backdrop" data-donate-close></div>
-    <div class="donate-modal__panel" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title">
-      <button class="donate-modal__close" type="button" data-donate-close aria-label="Close">&times;</button>
-
-      <h2 class="donate-modal__title" id="donate-modal-title">Support the project</h2>
-      <p class="donate-modal__lead">
-        The app is free and stays free. If it saved you some time, here is how &mdash; one-off, no account,
-        nothing recurring.
-      </p>
-
-      <div class="pay-grid">
-        <figure class="pay">
-          <div class="pay__qr" data-qr="upi"></div>
-          <figcaption class="pay__name">UPI</figcaption>
-          <code class="pay__value">deepanjanxyz@fam</code>
-          <label class="pay__amt" for="upi-amount">
-            <span>Amount (optional)</span>
-            <input id="upi-amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Any amount" autocomplete="off">
-          </label>
-          <a class="pay__open" id="upi-open" href="upi://pay?pa=deepanjanxyz%40fam">Open UPI app</a>
-          <button class="pay__copy" type="button" data-copy="deepanjanxyz@fam">Copy UPI ID</button>
-        </figure>
-
-        <figure class="pay">
-          <div class="pay__qr" data-qr="btc"></div>
-          <figcaption class="pay__name">Bitcoin</figcaption>
-          <code class="pay__value">bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d</code>
-          <a class="pay__open" id="btc-open" href="bitcoin:bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d">Open wallet</a>
-          <button class="pay__copy" type="button" data-copy="bc1q08gje2xlg0ntcyx9wurffgn60tvss6963uyy2d">Copy address</button>
-        </figure>
-
-        <figure class="pay">
-          <div class="pay__qr" data-qr="eth"></div>
-          <figcaption class="pay__name">Ethereum</figcaption>
-          <code class="pay__value">0x57650f70f429D7f89271e6A116679C7542E93EE3</code>
-          <a class="pay__open" id="eth-open" href="ethereum:0x57650f70f429D7f89271e6A116679C7542E93EE3">Open wallet</a>
-          <button class="pay__copy" type="button" data-copy="0x57650f70f429D7f89271e6A116679C7542E93EE3">Copy address</button>
-        </figure>
-      </div>
-
-      <p class="donate-modal__note">Entirely optional. Nothing in the app changes either way.</p>
-    </div>
-  </div>
-
-  <script src="assets/js/qrcode.js"></script>
-  <script src="assets/js/donate.js"></script>
 </body>
 </html>
