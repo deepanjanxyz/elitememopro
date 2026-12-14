@@ -1162,8 +1162,8 @@ code {
 }
 
 /* The header needs the hamburger a little earlier now that Donate sits
-   beside Source and Download. */
-@media (max-width: 1060px) {
+   beside Source and Download, and What's new sits in the list. */
+@media (max-width: 1180px) {
   .nav-toggle { display: flex; }
   .nav {
     position: absolute;
@@ -1339,4 +1339,142 @@ code {
   .card { border: 1px solid #ddd; box-shadow: none; backdrop-filter: none; background: #fff; }
   .prose p, .prose li, .page-hero__lead { color: #333; }
   a { color: #0a58ca; }
+}
+
+/* ==========================================================================
+   15b. What's new (companion release)
+   ========================================================================== */
+.pair-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.pair-card {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  padding: clamp(1.3rem, 2.6vw, 1.7rem);
+}
+
+.pair-card__title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  letter-spacing: -0.01em;
+}
+
+.pair-card__text {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.pair-card__meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-mute);
+  letter-spacing: 0.01em;
+}
+
+.release-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.release-card {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  position: relative;
+  padding: clamp(1.3rem, 2.6vw, 1.7rem);
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.release-card:hover {
+  border-color: var(--border-2);
+  background: var(--surface-2);
+}
+
+.release-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+}
+
+.release-card__title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.release-card__text {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+
+.release-card__why {
+  font-size: 0.86rem;
+  color: var(--text-mute);
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+}
+
+.release-card__why strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.whats-new__cta {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.whats-new__cta p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.whats-new__cta strong {
+  color: var(--text);
+}
+
+.whats-new__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.whats-new__version {
+  font-size: 0.8rem;
+  color: var(--text-mute);
+}
+
+.whats-new__version a {
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* One more nav item needs a little more room, so tighten the inline nav
+   before it wraps. The hamburger still takes over at 1060px. */
+@media (min-width: 1181px) {
+  .nav__list { gap: 0.1rem; }
+  .nav__link { padding: 0.5rem 0.62rem; font-size: 0.89rem; white-space: nowrap; }
+}
+
+@media (min-width: 720px) {
+  .pair-grid { grid-template-columns: 1fr 1fr; }
+  .release-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1040px) {
+  .release-grid { grid-template-columns: repeat(3, 1fr); }
+  .release-card:first-child { grid-column: span 2; }
 }

@@ -41,6 +41,8 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
     "license": "https://github.com/deepanjanxyz/notepad/blob/main/LICENSE",
     "downloadUrl": "https://github.com/deepanjanxyz/notepad/releases/latest",
+    "softwareVersion": "1.2.0",
+    "releaseNotes": "https://memo.deepanjan.xyz/#whats-new",
     "author": { "@type": "Person", "name": "Deepanjan Biswas" }
   }
   </script>
@@ -81,6 +83,7 @@
       <nav class="nav" id="primary-nav" aria-label="Primary">
         <ul class="nav__list">
           <li><a class="nav__link" href="#features">Features</a></li>
+          <li><a class="nav__link" href="#whats-new">What&rsquo;s new</a></li>
           <li><a class="nav__link" href="#screenshots">Screenshots</a></li>
           <li><a class="nav__link" href="#privacy">Privacy</a></li>
           <li><a class="nav__link" href="#about">About the app</a></li>
@@ -277,6 +280,135 @@
       </div>
     </section>
 
+    <!-- ================= WHAT'S NEW ================= -->
+    <section class="section" id="whats-new" aria-labelledby="whats-new-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="dot"></span> What&rsquo;s new</p>
+          <h2 class="section-title" id="whats-new-title">Five new things, one rule kept</h2>
+          <p class="section-lead">
+            Elite Memo Pro still holds no <code>INTERNET</code> permission. Everything that needs one &mdash;
+            and every other permission the notes app refuses to ask for &mdash; now comes through
+            <strong>Elite Memo Pro API</strong>, a companion app that does that work on your behalf and
+            hands the result back over a local, signature-checked connection.
+          </p>
+        </header>
+
+        <div class="pair-grid">
+          <article class="card pair-card reveal">
+            <span class="pill pill--safe">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              The notes app
+            </span>
+            <h3 class="pair-card__title">Elite Memo Pro</h3>
+            <p class="pair-card__text">
+              Text notes, checklists and freehand drawing. No account, no server, and no
+              <code>INTERNET</code> permission &mdash; so Android itself blocks it from opening a socket.
+              Nothing about that changes with this release.
+            </p>
+            <p class="pair-card__meta">Works on its own. Always.</p>
+          </article>
+
+          <article class="card pair-card reveal" data-reveal-delay="80">
+            <span class="pill">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 4h4v14H4V7h4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 13h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              The companion
+            </span>
+            <h3 class="pair-card__title">Elite Memo Pro API</h3>
+            <p class="pair-card__text">
+              A second, separate app that holds the permissions the notes app will not: internet, camera,
+              microphone, wake lock, package installation and battery-optimisation exemption. It talks to
+              the notes app over a bound service, and only accepts callers signed with its own certificate.
+            </p>
+            <p class="pair-card__meta">Optional. Install it only for the features below.</p>
+          </article>
+        </div>
+
+        <div class="release-grid">
+          <article class="card release-card reveal">
+            <span class="release-card__num">01</span>
+            <h3 class="release-card__title">A browser workspace for your notes</h3>
+            <p class="release-card__text">
+              Read and write your notes in a browser on the same device. The page is served from your
+              phone over HTTPS, with a certificate generated per install and its fingerprint handed to the
+              app to compare.
+            </p>
+            <p class="release-card__why"><strong>Why:</strong> a notes app that cannot touch the network
+              cannot host a page either. The companion serves it, ships no interface of its own, and asks
+              for a password &mdash; stored as a PBKDF2 hash &mdash; before the port even opens.</p>
+          </article>
+
+          <article class="card release-card reveal" data-reveal-delay="60">
+            <span class="release-card__num">02</span>
+            <h3 class="release-card__title">Voice notes</h3>
+            <p class="release-card__text">
+              Record a memo straight into a note, with pause and resume, and a live waveform drawn from
+              peak amplitude as you speak.
+            </p>
+            <p class="release-card__why"><strong>Why:</strong> the microphone is a permission the notes app
+              does not request. Recording runs in a foreground service in the companion so Android keeps
+              the mic while you are in the app, and the audio is handed over as a granted content URI
+              rather than base64 &mdash; so a long recording arrives whole, not clipped.</p>
+          </article>
+
+          <article class="card release-card reveal" data-reveal-delay="120">
+            <span class="release-card__num">03</span>
+            <h3 class="release-card__title">Photo, video and camera capture</h3>
+            <p class="release-card__text">
+              One capture screen for a photo, a video or a quick camera shot, brought back into the note
+              you were writing.
+            </p>
+            <p class="release-card__why"><strong>Why:</strong> a sketch or a list often starts as something
+              you saw. The companion holds the camera permission and releases the file to the app only
+              after checking that the caller is signed with the same certificate.</p>
+          </article>
+
+          <article class="card release-card reveal" data-reveal-delay="180">
+            <span class="release-card__num">04</span>
+            <h3 class="release-card__title">Permissions kept out of the notes app</h3>
+            <p class="release-card__text">
+              Internet, camera, microphone, wake lock, install packages and battery-optimisation
+              exemption all live in the companion, declared in its manifest and nowhere else.
+            </p>
+            <p class="release-card__why"><strong>Why:</strong> the privacy claim on this site is
+              structural, not a promise. Without the <code>INTERNET</code> permission, Android blocks the
+              network socket whatever the code tries &mdash; and that stays true only while the permission
+              stays out of the app that holds your notes.</p>
+          </article>
+
+          <article class="card release-card reveal" data-reveal-delay="240">
+            <span class="release-card__num">05</span>
+            <h3 class="release-card__title">Verified updates, both apps in one release</h3>
+            <p class="release-card__text">
+              Each release now carries both APKs together with an <code>update.json</code> listing version
+              codes and SHA-256 hashes.
+            </p>
+            <p class="release-card__why"><strong>Why:</strong> the companion can install packages, which
+              makes it the most dangerous component in the chain. A download is checked against that
+              manifest before the installer is shown, a tampered file is deleted, and a downgrade is
+              refused outright.</p>
+          </article>
+        </div>
+
+        <div class="callout whats-new__cta reveal">
+          <p>
+            <strong>Not sure whether you need it?</strong> You do not, for notes. Elite Memo Pro works
+            offline exactly as before &mdash; the companion only adds the features above. If you want them,
+            install the companion first, then the notes app; both must be signed with the same
+            certificate or the app is refused.
+          </p>
+          <div class="whats-new__actions">
+            <a class="btn btn--primary" href="https://github.com/deepanjanxyz/EliteMemoProAPI/releases/latest" target="_blank" rel="noopener">Download Elite Memo Pro API</a>
+            <a class="btn btn--ghost" href="https://github.com/deepanjanxyz/EliteMemoProAPI" target="_blank" rel="noopener">How it works</a>
+          </div>
+          <p class="whats-new__version">
+            Companion release <strong>v1.2.0.PoC</strong> &middot; proof of concept &middot;
+            <a href="https://github.com/deepanjanxyz/EliteMemoProAPI/blob/main/changelog.md" target="_blank" rel="noopener">full changelog</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= SCREENSHOTS ================= -->
     <section class="section section--alt" id="screenshots" aria-labelledby="shots-title">
       <div class="container">
@@ -408,6 +540,13 @@
           <details class="faq__item">
             <summary>Does it send my notes anywhere?</summary>
             <p>No. The app does not request the <code>INTERNET</code> permission, so Android blocks it from opening a network connection. There is no account, no server and no sync service.</p>
+          </details>
+          <details class="faq__item">
+            <summary>What is the second app, Elite Memo Pro API?</summary>
+            <p>It is an optional companion app. Elite Memo Pro does not request the <code>INTERNET</code>
+              permission, so anything that needs a permission &mdash; the browser workspace, voice notes,
+              photo and video capture, verified self-updates &mdash; is done by the companion and handed
+              back over a local, signature-checked connection. The notes app keeps working without it.</p>
           </details>
           <details class="faq__item">
             <summary>Which Android versions are supported?</summary>
